@@ -77,27 +77,59 @@ const handleAddUser=(user)=>{
   
 }
 
-  return (
-    <div 
+  return (
+    <div 
         onClick={()=>{setModalActive(false)}} 
-        className='fixed  top-0 left-0 h-[calc(100vh+5rem)] w-screen bg-zinc-800/50 flex justify-center items-center z-50'
+        className='fixed top-0 left-0 h-screen w-screen bg-zinc-800/50 flex justify-center items-center z-50 p-3 sm:p-4 overflow-y-auto'
     >
      
-      <div 
+      <div 
         onClick={(e) => e.stopPropagation()} // Prevent clicking on the modal content from closing it
-        className='bg-zinc-700 text-center relative p-2 rounded-xl min-h-[40%] w-[25%] flex flex-col gap-5'
+        className='bg-zinc-700 text-center relative p-3 sm:p-4 md:p-5 lg:p-6 rounded-lg sm:rounded-xl min-h-[40%] max-h-[90vh] w-full sm:w-[95%] md:w-[85%] lg:w-[70%] xl:w-[50%] 2xl:w-[40%] flex flex-col gap-3 sm:gap-4 md:gap-5 overflow-y-auto hide-scrollbar'
       >
-        <h1 className="text-4xl text-semibold pb-6 pt-10  text-teal-400">Create Group Chat</h1>
-        <input value={search} onChange={(e)=>{handleSearch(e.target.value)}} className="p-4 rounded-xl text-white bg-zinc-600" placeholder="Add users: aryan, ananaya"/>
-        {selectedUser.length>0?<div className="flex flex-row flex-wrap gap-2">{selectedUser.map((user)=><div className="bg-teal-400 relative p-1 px-4 max-w-40 rounded-full">{user.name}<button onClick={()=>{setSelectedUser(()=>{return selectedUser.filter((item)=>item._id!=user._id)})}} className="absolute p-1 bg-white rounded-full top-0 right-0"><X color="red" size={12}/></button></div>)}</div>:null}
-        <input onChange={(e)=>{setGroupName(e.target.value)}} className="p-4 rounded-xl text-white bg-zinc-600" placeholder="group name"/>
-        {loading?<div>loading</div>:
-        <div className="flex flex-col">
+        <button 
+          onClick={()=>{setModalActive(false)}} 
+          className='absolute top-2 right-2 sm:top-3 sm:right-3 text-white hover:text-teal-400 text-xl sm:text-2xl font-bold z-10'
+        >
+          ×
+        </button>
+        <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-semibold pb-2 sm:pb-4 md:pb-6 pt-2 sm:pt-4 md:pt-6 lg:pt-10 text-teal-400 pr-6 sm:pr-8">Create Group Chat</h1>
+        <input 
+          value={search} 
+          onChange={(e)=>{handleSearch(e.target.value)}} 
+          className="p-2 sm:p-3 md:p-4 rounded-lg sm:rounded-xl text-white bg-zinc-600 text-xs sm:text-sm md:text-base" 
+          placeholder="Add users: aryan, ananaya"
+        />
+        {selectedUser.length>0?<div className="flex flex-row flex-wrap gap-2 sm:gap-3">
+          {selectedUser.map((user)=>
+            <div key={user._id} className="bg-teal-400 relative p-1 px-2 sm:px-3 md:px-4 max-w-full sm:max-w-40 rounded-full text-xs sm:text-sm md:text-base">
+              {user.name}
+              <button 
+                onClick={()=>{setSelectedUser(()=>{return selectedUser.filter((item)=>item._id!=user._id)})}} 
+                className="absolute p-0.5 sm:p-1 bg-white rounded-full top-0 right-0 hover:bg-red-200 transition-colors"
+              >
+                <X color="red" size={10} className="sm:w-3 sm:h-3"/>
+              </button>
+            </div>
+          )}
+        </div>:null}
+        <input 
+          onChange={(e)=>{setGroupName(e.target.value)}} 
+          className="p-2 sm:p-3 md:p-4 rounded-lg sm:rounded-xl text-white bg-zinc-600 text-xs sm:text-sm md:text-base" 
+          placeholder="group name"
+        />
+        {loading?<div className="text-xs sm:text-sm md:text-base py-2">loading</div>:
+        <div className="flex flex-col max-h-40 sm:max-h-48 md:max-h-64 overflow-y-auto hide-scrollbar">
           {resultData?.slice(0,4)?.map((user)=>{return <SearchedUser key={user._id} handleFunction={()=>{handleAddUser(user)}} user={user}/>})}
         </div>
         }
-        <button onClick={()=>{handleSubmit()}} className="text-semibold text-xl  bottom-4 p-2 rounded-xl bg-zinc-900 hover:bg-teal-400">{isLoading?"creating...":"Create Group"}</button>
+        <button 
+          onClick={()=>{handleSubmit()}} 
+          className="text-semibold text-sm sm:text-base md:text-lg lg:text-xl bottom-4 p-2 sm:p-2.5 md:p-3 rounded-lg sm:rounded-xl bg-zinc-900 hover:bg-teal-400 transition-colors"
+        >
+          {isLoading?"creating...":"Create Group"}
+        </button>
       </div>
-    </div>
-  )
+    </div>
+  )
 }

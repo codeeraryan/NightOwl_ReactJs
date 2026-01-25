@@ -158,22 +158,28 @@ const handleAddUser = async (user1) => {
   };
 
 
-  return (
-    <div 
+  return (
+    <div 
         onClick={()=>{setModalActive(false)}} 
-        className='fixed   top-0 left-0 h-[calc(100vh+5rem)] w-screen bg-zinc-800/50 flex justify-center items-center z-50'
+        className='fixed top-0 left-0 h-screen w-screen bg-zinc-800/50 flex justify-center items-center z-50 p-3 sm:p-4 overflow-y-auto'
     >
-      <div 
+      <div 
         onClick={(e) => e.stopPropagation()} // Prevent clicking on the modal content from closing it
-        className='bg-zinc-700  relative p-2 rounded-xl min-h-[40%] w-[25%]  flex flex-col gap-5'
+        className='bg-zinc-700 relative p-3 sm:p-4 md:p-5 lg:p-6 rounded-lg sm:rounded-xl min-h-[40%] max-h-[90vh] w-full sm:w-[95%] md:w-[85%] lg:w-[70%] xl:w-[50%] 2xl:w-[40%] flex flex-col gap-3 sm:gap-4 md:gap-5 overflow-y-auto hide-scrollbar'
       >
-       <h1 className="text-2xl text-center font-semibold"> {selectedChat.chatName} </h1>
-       <h1 className="text-xl  font-semibold">Group members : </h1>
-<div className="flex flex-row flex-wrap gap-2">
+       <button 
+         onClick={()=>{setModalActive(false)}} 
+         className='absolute top-2 right-2 sm:top-3 sm:right-3 text-white hover:text-teal-400 text-xl sm:text-2xl font-bold z-10'
+       >
+         ×
+       </button>
+       <h1 className="text-lg sm:text-xl md:text-2xl text-center font-semibold break-words pr-6 sm:pr-8"> {selectedChat.chatName} </h1>
+       <h1 className="text-base sm:text-lg md:text-xl font-semibold">Group members : </h1>
+<div className="flex flex-row flex-wrap gap-2 sm:gap-3">
   {selectedChat.users.map((users) => (
     <div
       key={users._id}
-      className="bg-teal-400 relative p-1 px-4 max-w-40 rounded-full"
+      className="bg-teal-400 relative p-1 px-2 sm:px-3 md:px-4 max-w-full sm:max-w-40 rounded-full text-xs sm:text-sm md:text-base"
     >
       {users._id === user.Data._id ? "You" : users.name}
 
@@ -181,20 +187,42 @@ const handleAddUser = async (user1) => {
         onClick={() =>
           handleRemoveMembers(users)
         }
-        className="absolute p-1 bg-white rounded-full top-0 right-0"
+        className="absolute p-0.5 sm:p-1 bg-white rounded-full top-0 right-0 hover:bg-red-200 transition-colors"
       >
-        <X color="red" size={12} />
+        <X color="red" size={10} className="sm:w-3 sm:h-3"/>
       </button>}
     </div>
   ))}
 </div>
-    <div className="flex flex-row gap-2"><input value={groupName} onChange={(e)=>{setGroupName(e.target.value)}} className="p-2 w-full rounded-xl text-white bg-zinc-600" placeholder="group name"/><button onClick={()=>{handleUpdateGroupName()}} className="p-2 rounded-xl bg-teal-400">{renameLoading?"Updating...":"Update"}</button></div>
-     <input onChange={(e)=>{handleSearch(e.target.value)}}  className="p-3 rounded-xl text-white bg-zinc-600" placeholder="Add user to group"/>
-    <div className="flex flex-col">
+    <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
+      <input 
+        value={groupName} 
+        onChange={(e)=>{setGroupName(e.target.value)}} 
+        className="p-2 sm:p-2.5 md:p-3 rounded-lg sm:rounded-xl text-white bg-zinc-600 text-xs sm:text-sm md:text-base w-full" 
+        placeholder="group name"
+      />
+      <button 
+        onClick={()=>{handleUpdateGroupName()}} 
+        className="p-2 sm:p-2.5 md:p-3 rounded-lg sm:rounded-xl bg-teal-400 hover:bg-teal-500 text-xs sm:text-sm md:text-base whitespace-nowrap transition-colors"
+      >
+        {renameLoading?"Updating...":"Update"}
+      </button>
+    </div>
+     <input 
+       onChange={(e)=>{handleSearch(e.target.value)}}  
+       className="p-2 sm:p-2.5 md:p-3 rounded-lg sm:rounded-xl text-white bg-zinc-600 text-xs sm:text-sm md:text-base" 
+       placeholder="Add user to group"
+     />
+    <div className="flex flex-col max-h-40 sm:max-h-48 md:max-h-64 overflow-y-auto hide-scrollbar">
           {loading?'searching...':searchResult?.map((user)=>{return user && user._id && user.name ? <SearchedUser key={user._id} handleFunction={()=>{handleAddUser(user)}} user={user}/> : null})}
         </div>
-    <button onClick={()=>{handleRemoveMembers(user.Data)}} className="absolute bottom-2 right-2 p-2 bg-red-400 rounded-xl">Leave Group</button>
+    <button 
+      onClick={()=>{handleRemoveMembers(user.Data)}} 
+      className="sticky sm:static bottom-0 left-0 right-0 p-2 sm:p-2.5 md:p-3 bg-red-400 hover:bg-red-500 rounded-lg sm:rounded-xl text-xs sm:text-sm md:text-base mt-2 sm:mt-0 transition-colors"
+    >
+      Leave Group
+    </button>
       </div>
-    </div>
-  )
+    </div>
+  )
 }

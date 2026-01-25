@@ -134,76 +134,76 @@ export default function RegisterScreen() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-900 flex justify-center items-center p-4">
+    <div className="min-h-screen bg-zinc-900 flex justify-center items-center p-4 sm:p-6">
       <Toaster position="bottom-right" />
 
       <form
         onSubmit={handleSubmit}
-        className="bg-gray-800 p-6 rounded-xl shadow-lg w-full max-w-md text-white"
+        className="bg-gray-800 p-4 sm:p-6 md:p-8 rounded-lg sm:rounded-xl shadow-lg w-full max-w-md text-white"
       >
-        <h2 className="text-2xl font-semibold mb-6 text-center">Register</h2>
+        <h2 className="text-xl sm:text-2xl md:text-3xl font-semibold mb-4 sm:mb-6 text-center">Register</h2>
 
         {/* Name */}
-        <div className="mb-4">
-          <label className="block text-sm mb-1">Name</label>
+        <div className="mb-3 sm:mb-4">
+          <label className="block text-xs sm:text-sm mb-1">Name</label>
           <input
             type="text"
             name="name"
             value={form.name}
             onChange={handleChange}
-            className="w-full p-2 rounded-lg bg-gray-700"
+            className="w-full p-2 sm:p-2.5 rounded-lg bg-gray-700 text-sm sm:text-base"
             placeholder="Enter your name"
           />
         </div>
 
         {/* Email */}
-        <div className="mb-4">
-          <label className="block text-sm mb-1">Email</label>
+        <div className="mb-3 sm:mb-4">
+          <label className="block text-xs sm:text-sm mb-1">Email</label>
           <input
             type="email"
             name="email"
             value={form.email}
             onChange={handleChange}
-            className="w-full p-2 rounded-lg bg-gray-700"
+            className="w-full p-2 sm:p-2.5 rounded-lg bg-gray-700 text-sm sm:text-base"
             placeholder="Enter email"
           />
         </div>
 
         {/* Password */}
-        <div className="mb-4">
-          <label className="block text-sm mb-1">Password</label>
+        <div className="mb-3 sm:mb-4">
+          <label className="block text-xs sm:text-sm mb-1">Password</label>
           <input
             type="password"
             name="password"
             value={form.password}
             onChange={handleChange}
-            className="w-full p-2 rounded-lg bg-gray-700"
+            className="w-full p-2 sm:p-2.5 rounded-lg bg-gray-700 text-sm sm:text-base"
             placeholder="Enter password"
           />
         </div>
 
         {/* Confirm Password */}
-        <div className="mb-4">
-          <label className="block text-sm mb-1">Confirm Password</label>
+        <div className="mb-3 sm:mb-4">
+          <label className="block text-xs sm:text-sm mb-1">Confirm Password</label>
           <input
             type="password"
             name="confirmPassword"
             value={form.confirmPassword}
             onChange={handleChange}
-            className="w-full p-2 rounded-lg bg-gray-700"
+            className="w-full p-2 sm:p-2.5 rounded-lg bg-gray-700 text-sm sm:text-base"
             placeholder="Re-enter password"
           />
         </div>
 
         {/* Profile Pic */}
-        <div className="mb-6">
-          <label className="block text-sm mb-1">Profile Picture</label>
+        <div className="mb-4 sm:mb-6">
+          <label className="block text-xs sm:text-sm mb-1">Profile Picture</label>
           <input
             type="file"
             name="profilePic"
             accept="image/*"
             onChange={handleChange}
-            className="w-full p-2 rounded-lg bg-gray-700 cursor-pointer"
+            className="w-full p-2 sm:p-2.5 rounded-lg bg-gray-700 cursor-pointer text-xs sm:text-sm"
           />
 
           {picLoading && <p className="text-xs mt-1 text-blue-300">Uploading image...</p>}
@@ -211,7 +211,7 @@ export default function RegisterScreen() {
             <img
               src={pic}
               alt="preview"
-              className="rounded-lg mt-2 w-20 h-20 object-cover"
+              className="rounded-lg mt-2 w-16 h-16 sm:w-20 sm:h-20 object-cover"
             />
           )}
         </div>
@@ -219,7 +219,7 @@ export default function RegisterScreen() {
         {/* Button */}
         <button
           type="submit"
-          className="w-full bg-blue-600 hover:bg-blue-700 p-2 rounded-lg font-semibold"
+          className="w-full bg-blue-600 hover:bg-blue-700 p-2 sm:p-2.5 rounded-lg font-semibold text-sm sm:text-base transition-colors"
         >
           {isLoading ? "Registering..." : "Register"}
         </button>
