@@ -26,7 +26,7 @@ export const CreateGroupModal = ({setModalActive}) => {
         Authorization:`Bearer ${user.token}`
       },
     }
-    const {data}= await axios.get(`/user/search?search=${search}`,config)
+    const {data}= await axios.get(`api/user/search?search=${search}`,config)
            console.log("search data hai: ",data);
            
           setResultData(data.Data);
@@ -53,7 +53,7 @@ const handleSubmit=async ()=>{
         Authorization:`Bearer ${user.token}`
       },
     }
-    const {data}= await axios.post(`/chat/group`,{name:groupName,users:JSON.stringify(selectedUser.map(u=>u._id))},config)
+    const {data}= await axios.post(`api/chat/group`,{name:groupName,users:JSON.stringify(selectedUser.map(u=>u._id))},config)
            console.log(data);
          setChats([data,...chats])
          toast('new group chat created');

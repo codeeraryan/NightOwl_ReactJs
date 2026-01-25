@@ -66,8 +66,8 @@ export const ShowGroupProfileModal = ({setModalActive}) => {
           Authorization: `Bearer ${user.token}`,
         },
       };
-      const { data } = await axios.get(`/user/search?search=${query}`, config);
-      console.log(data);
+      const {data} = await axios.get(`api/user/search?search=${query}`, config);
+      console.log("search data: ",data);
       setLoading(false);
       // Ensure we have an array and filter out any invalid objects
       const results = Array.isArray(data.Data) ? data.Data : [];
@@ -91,7 +91,7 @@ export const ShowGroupProfileModal = ({setModalActive}) => {
                     Authorization:`Bearer ${user.token}`
                 }
             }
-          const {data}=await axios.put('/chat/rename',{
+          const {data}=await axios.put('api/chat/rename',{
             chatId:selectedChat._id,
             chatName:groupName
           },config) ;
@@ -124,6 +124,9 @@ const handleAddUser = async (user1) => {
     }
 
     if (selectedChat.groupAdmin._id !== user.Data._id) {
+      console.log("admin id : ",selectedChat.groupAdmin._id);
+      console.log("user id : ",user.Data._id);
+      
       toast("Only admins can add someone!");
       return;
     }
