@@ -42,19 +42,33 @@ const ChatScreen = () => {
 
   handleFetchMessage();
 
-  socket.emit("joinChat", selectedChat._id);
+  // socket.emit("joinChat", selectedChat._id);
 
-  socket.on("receiveMessage", (msg) => {
-    if (msg?.chat?._id === selectedChat?._id) {
-      setMessages((prev) => [...prev, msg]);
-    }
-  });
-
-  return () => {
-    socket.off("receiveMessage");
-  };
+ 
 }, [selectedChat]);
 
+
+useEffect(() => {
+  const messageListener = (msg) => {
+    console.log("received message:", msg);
+    
+    // Use a functional check to ensure you're comparing against 
+    // the current selectedChat state
+    if (!selectedChat || msg.chat._id !== selectedChat._id) {
+      // Logic for notifications could go here
+      console.log("Message received for a different chat");
+    } else {
+      setMessages((prev) => [...prev, msg]);
+    }
+  };
+
+  socket.on("receiveMessage", messageListener);
+
+  // Clean up the listener when the component unmounts or selectedChat changes
+  return () => {
+    socket.off("receiveMessage", messageListener);
+  };
+}, [selectedChat]); // Re-run this effect when selectedChat changes
 
  const handleFetchChat=async ()=>{
        
@@ -104,7 +118,8 @@ const ChatScreen = () => {
         socket.emit("sendMessage", data);
     
         // 3️⃣ Optimistic UI update (sender side)
-       
+       setMessages((prev) => [...prev, data]);
+    
         setMessage("");
     
       } catch (error) {
@@ -216,7 +231,8 @@ const ChatScreen = () => {
             
         {messages?.map((msg, i) => (
           <div key={i} className={`w-full flex ${msg?.sender?._id==userId?"justify-end":"justify-start"} p-1 sm:p-1.5 md:p-2 mb-1`} >
-          <p className={`text-white text-xs sm:text-sm md:text-base ${msg?.sender?._id==userId?"bg-teal-800":"bg-zinc-600"} p-2 sm:p-2.5 md:p-3 rounded-lg sm:rounded-xl max-w-[85%] sm:max-w-[75%] md:max-w-[70%] break-words`} >{msg?.content}</p>
+          
+          <h2 className={`text-white text-xs sm:text-sm md:text-base ${msg?.sender?._id==userId?"bg-teal-800":"bg-zinc-600"} p-2 sm:p-2.5 md:p-3 rounded-lg sm:rounded-xl max-w-[85%] sm:max-w-[75%] md:max-w-[70%] break-words`} >{msg?.sender?._id!=userId&&<p className='text-teal-500'>-{msg?.sender?.name}</p>}{msg?.content}</h2>
           </div>
         ))}
      
@@ -233,7 +249,7 @@ const ChatScreen = () => {
            </div>
            </div>
         </div>
-        :<div className='flex h-full w-full justify-center items-center px-4'><h1 className="text-sm sm:text-base md:text-lg text-center">Click on a user to start chatting 🤭</h1></div>}
+        :<div className='flex h-full w-full justify-center items-center px-4'><h1 className="text-sm sm:text-base md:text-lg text-center">select your friend or group to start chatting 🤭</h1></div>}
         </div>  
     </div>
   )
