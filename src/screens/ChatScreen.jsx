@@ -190,9 +190,7 @@ useEffect(() => {
                 : latestMsg && typeof latestMsg === 'string' 
                 ? latestMsg 
                 : '';
-              const senderName = latestMsg && typeof latestMsg === 'object' && latestMsg.sender
-                ? (latestMsg.sender.name || latestMsg.sender.name || 'User')
-                : 'User';
+              const senderName = latestMsg?.sender?._id==userId?'you' :latestMsg?.sender?.name 
               
               return <div onClick={()=>{setSelectedChat(value);handleJoinChat(value);}} key={key} className={`w-[95%] sm:w-[90%] p-2 sm:p-3 md:p-4 rounded-lg sm:rounded-xl ${selectedChat==value?" border-[1px] border-teal-400":""} bg-zinc-900 hover:bg-zinc-600 my-1 sm:my-2 cursor-pointer transition-colors`} >
                 <h1 className='text-sm sm:text-base md:text-lg lg:text-xl text-teal-400 font-semibold break-words mb-1'>{value.isGroupChat?value.chatName:getName(value.users, user)}</h1>

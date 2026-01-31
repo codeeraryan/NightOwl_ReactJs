@@ -7,13 +7,17 @@ const ChatProvider=({children})=>{
     const [user,setUser]=useState('');
     const [selectedChat,setSelectedChat]=useState('');
     const [chats,setChats]=useState([]);
+    const [loading,setLoading]=useState(true);
 
     useEffect(()=>{
-        const userInfo=JSON.parse(localStorage.getItem("userInfo"));
-        setUser(userInfo || null);
+        const loadUser=localStorage.getItem("userInfo");
+        if(loadUser){
+            setUser(JSON.parse(loadUser))
+        }   
+        setLoading(false);
     },[])
 
-    return <ChatContext.Provider value={{user,setUser,selectedChat,setSelectedChat,chats,setChats}}>{children}</ChatContext.Provider>
+    return <ChatContext.Provider value={{user,setUser,selectedChat,setSelectedChat,chats,setChats,loading}}>{children}</ChatContext.Provider>
 }
 
 export const chatState = ()=>{

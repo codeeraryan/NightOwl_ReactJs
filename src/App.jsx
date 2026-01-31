@@ -9,28 +9,41 @@ import Navbar from "./components/Navbar";
 import ChatScreen from "./screens/ChatScreen";
 import { chatState } from "./context/ChatProvider";
 
+
+
+  const AuthRoutes = () => {
+  return (
+    <Routes>
+      <Route path="/" element={<HomeScreen />} />
+      <Route path="/login" element={<LoginScreen />} />
+      <Route path="/register" element={<RegisterScreen />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+};
+
+const AppRoutes = () => {
+  return (
+    <Routes>
+      <Route path="/chats" element={<ChatScreen />} />
+      <Route path="*" element={<Navigate to="/chats" replace />} />
+    </Routes>
+  );
+};
+
+
 const App = () => {
-  const { user } = chatState();
+  const { user, loading } = chatState();
+
+  if(loading)  return null;
+
 
   return (
-    <div className="flex flex-col h-screen w-full overflow-x-hidden">
-      {/* Navbar stays at top */}
+     <div className="flex flex-col h-screen w-full overflow-x-hidden">
       <Navbar />
 
-      {/* 👇 This is the important part */}
       <div className="flex-1 overflow-hidden">
-        <Routes>
-          <Route
-            path="/"
-            element={user ? <Navigate to="/chats" replace /> : <HomeScreen />}
-          />
-          <Route path="/login" element={<LoginScreen />} />
-          <Route path="/register" element={<RegisterScreen />} />
-          <Route
-            path="/chats"
-            element={user ? <ChatScreen /> : <Navigate to="/login" replace />}
-          />
-        </Routes>
+        {user ? <AppRoutes /> : <AuthRoutes />}
       </div>
     </div>
   );
