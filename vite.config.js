@@ -8,7 +8,7 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "http://localhost:5001",
+        target: "https://nightowl-backend-muo2.onrender.com",
         changeOrigin: true,
       },
     },

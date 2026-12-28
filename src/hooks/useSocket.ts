@@ -3,9 +3,9 @@ import { io } from 'socket.io-client';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { receiveRealtimeMessage, setOnlineUsers, setSocketConnected } from '../store/slices/chatSlice';
 import { Message } from '../types/chat';
+import { API_BASE_URL } from '../config/api';
 
-const SOCKET_ENDPOINT = import.meta.env.VITE_API_URL || 'http://localhost:5001';
-const socket = io(SOCKET_ENDPOINT);
+const socket = io(API_BASE_URL);
 
 /**
  * Manages the Socket.IO connection lifecycle, personal user room, chat rooms, and incoming messages.
