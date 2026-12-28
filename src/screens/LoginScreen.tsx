@@ -52,7 +52,7 @@ export default function LoginScreen() {
       <div className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900/80 backdrop-blur-xl p-6 sm:p-8 shadow-2xl shadow-black/50">
         <div className="text-center mb-6">
           <img
-            src="/symbol.png"
+            src="/fav.png"
             alt="NightOwl"
             className="mx-auto h-11 w-11 rounded-xl object-contain mb-3"
           />
