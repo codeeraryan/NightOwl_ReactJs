@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import { toast } from 'sonner';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
+import { setUser } from '../store/slices/authSlice';
 import { fetchChats, fetchMessages } from '../store/slices/chatSlice';
 import { getProfileFull } from '../config/chatLogics';
 import { useSocket } from '../hooks/useSocket';
@@ -30,12 +32,29 @@ const ChatScreen: React.FC = () => {
   }, [token, dispatch]);
 
   useEffect(() => {
-    if (userId && token) {
-      ensureUserKeyPair(userId, token, serverPublicKey).catch((err) => {
-        console.error('E2EE key setup failed:', err);
-      });
+    if (userId && token && user) {
+      ensureUserKeyPair(userId, token, serverPublicKey)
+        .then(({ record, rotated }) => {
+          if (record.publicKeyJwk !== user.Data.publicKey) {
+            dispatch(
+              setUser({
+                ...user,
+                Data: { ...user.Data, publicKey: record.publicKeyJwk },
+              })
+            );
+          }
+          if (rotated) {
+            toast.warning(
+              'A new encryption key was created on this device. Older messages encrypted with the previous key cannot be decrypted here.'
+            );
+          }
+        })
+        .catch((err) => {
+          console.error('E2EE key setup failed:', err);
+        });
     }
-  }, [userId, token, serverPublicKey]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userId, token, serverPublicKey, dispatch]);
 
   useEffect(() => {
     if (selectedChat?._id) {

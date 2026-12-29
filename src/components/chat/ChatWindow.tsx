@@ -454,6 +454,13 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                     ? activeChatProfile?.publicKey
                     : msg.sender?.publicKey || activeChatProfile?.publicKey;
 
+                  const fallbackPeerKey = isOwn
+                    ? undefined
+                    : msg.sender?.publicKey && activeChatProfile?.publicKey &&
+                      msg.sender.publicKey !== activeChatProfile.publicKey
+                    ? activeChatProfile.publicKey
+                    : undefined;
+
                   return (
                     <MessageBubble
                       key={msg._id || i}
@@ -462,6 +469,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
                       isGroupChat={selectedChat.isGroupChat}
                       currentUserId={userId}
                       peerPublicKey={peerKey}
+                      fallbackPeerPublicKey={fallbackPeerKey}
                       onRetry={handleRetry}
                     />
                   );

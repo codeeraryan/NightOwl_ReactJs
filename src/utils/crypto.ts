@@ -88,6 +88,11 @@ export const generateEcdhKeyPair = async (): Promise<{
   };
 };
 
+export interface EnsureKeyPairResult {
+  record: StoredKeyPair;
+  rotated: boolean;
+}
+
 /**
  * Ensures the logged-in user has an ECDH key pair in IndexedDB and
  * syncs the public key to the backend if missing or newly generated.
@@ -96,7 +101,7 @@ export const ensureUserKeyPair = async (
   userId: string,
   token: string,
   serverPublicKey?: string
-): Promise<StoredKeyPair> => {
+): Promise<EnsureKeyPairResult> => {
   const existing = await getStoredKeyPair(userId);
   if (existing) {
     if (!serverPublicKey || serverPublicKey !== existing.publicKeyJwk) {
@@ -106,7 +111,7 @@ export const ensureUserKeyPair = async (
         { headers: { Authorization: `Bearer ${token}` } }
       );
     }
-    return existing;
+    return { record: existing, rotated: false };
   }
 
   const { publicKeyJwk, privateKey } = await generateEcdhKeyPair();
@@ -119,7 +124,7 @@ export const ensureUserKeyPair = async (
     { headers: { Authorization: `Bearer ${token}` } }
   );
 
-  return record;
+  return { record, rotated: Boolean(serverPublicKey) };
 };
 
 const deriveSharedAesKey = async (

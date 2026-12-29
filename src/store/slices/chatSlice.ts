@@ -255,6 +255,9 @@ const chatSlice = createSlice({
         if (!duplicate) {
           state.messages.push(msg);
         }
+        if (Array.isArray(msg.chat.users) && msg.chat.users.length > 0) {
+          state.selectedChat = { ...state.selectedChat, users: msg.chat.users };
+        }
       }
 
       if (msg.chat?._id) {
@@ -287,6 +290,12 @@ const chatSlice = createSlice({
       .addCase(fetchChats.fulfilled, (state, action) => {
         state.loadingChats = false;
         state.chats = action.payload;
+        if (state.selectedChat?._id) {
+          const freshSelected = action.payload.find((c) => c._id === state.selectedChat?._id);
+          if (freshSelected?.users?.length) {
+            state.selectedChat = { ...state.selectedChat, users: freshSelected.users };
+          }
+        }
       })
       .addCase(fetchChats.rejected, (state, action) => {
         state.loadingChats = false;

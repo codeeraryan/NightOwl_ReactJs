@@ -11,6 +11,7 @@ interface MessageBubbleProps {
   isGroupChat: boolean;
   currentUserId?: string;
   peerPublicKey?: string;
+  fallbackPeerPublicKey?: string;
   onRetry?: (message: Message) => void;
 }
 
@@ -20,6 +21,7 @@ const MessageBubbleComponent: React.FC<MessageBubbleProps> = ({
   isGroupChat,
   currentUserId,
   peerPublicKey,
+  fallbackPeerPublicKey,
   onRetry,
 }) => {
   const isSending = message.status === 'sending';
@@ -40,7 +42,11 @@ const MessageBubbleComponent: React.FC<MessageBubbleProps> = ({
 
     let cancelled = false;
     const runDecrypt = async () => {
-      if (!currentUserId || !peerPublicKey) {
+      const candidateKeys = [peerPublicKey, fallbackPeerPublicKey].filter(
+        (key, idx, arr): key is string => Boolean(key) && arr.indexOf(key) === idx
+      );
+
+      if (!currentUserId || candidateKeys.length === 0) {
         if (!cancelled) setDecryptedText('🔒 Encrypted message');
         return;
       }
@@ -51,13 +57,23 @@ const MessageBubbleComponent: React.FC<MessageBubbleProps> = ({
           if (!cancelled) setDecryptedText('🔒 Missing private key on this device');
           return;
         }
-        const plaintext = await decryptMessage(
-          message.ciphertext!,
-          message.iv!,
-          keyPair.privateKey,
-          peerPublicKey
-        );
-        if (!cancelled) setDecryptedText(plaintext);
+
+        let lastError: unknown;
+        for (const candidateKey of candidateKeys) {
+          try {
+            const plaintext = await decryptMessage(
+              message.ciphertext!,
+              message.iv!,
+              keyPair.privateKey,
+              candidateKey
+            );
+            if (!cancelled) setDecryptedText(plaintext);
+            return;
+          } catch (err) {
+            lastError = err;
+          }
+        }
+        throw lastError;
       } catch {
         if (!cancelled) setDecryptedText('🔒 Unable to decrypt (key changed)');
       }
@@ -74,6 +90,7 @@ const MessageBubbleComponent: React.FC<MessageBubbleProps> = ({
     message.iv,
     currentUserId,
     peerPublicKey,
+    fallbackPeerPublicKey,
   ]);
 
   return (
