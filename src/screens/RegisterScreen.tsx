@@ -172,7 +172,7 @@ export default function RegisterScreen() {
                 name="name"
                 value={form.name}
                 onChange={handleChange}
-                placeholder="Aryan Sharma"
+                placeholder="Aryan Pandey"
                 className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-zinc-950/70 text-white placeholder-zinc-500 border border-white/10 focus:border-teal-400 focus:ring-2 focus:ring-teal-500/20 focus:outline-none text-sm transition-all"
               />
             </div>
