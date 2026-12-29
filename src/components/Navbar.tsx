@@ -130,7 +130,7 @@ const Navbar: React.FC = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-zinc-200 dark:border-white/10 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md">
+      <header className="sticky top-0 z-40 w-full border-b border-zinc-200/60 dark:border-white/10 bg-white/40 dark:bg-zinc-950/40 backdrop-blur-md">
         <div className="h-14 sm:h-16 px-3 sm:px-6 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
             <Link

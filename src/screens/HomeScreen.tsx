@@ -4,7 +4,7 @@ import { ArrowRight, Lock, MessageSquare, Users } from 'lucide-react';
 
 const HomeScreen: React.FC = () => {
   return (
-    <div className="relative min-h-full bg-zinc-50 dark:bg-zinc-950 bg-grid-subtle flex items-center overflow-hidden transition-colors duration-200">
+    <div className="relative min-h-full flex items-center overflow-hidden transition-colors duration-200">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-96 w-[42rem] rounded-full bg-teal-400/20 dark:bg-teal-500/15 blur-[120px]"
@@ -17,14 +17,6 @@ const HomeScreen: React.FC = () => {
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-7 text-center lg:text-left space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-3.5 py-1.5 text-xs font-medium text-teal-700 dark:text-teal-300">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-500 dark:bg-teal-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-teal-500 dark:bg-teal-400" />
-              </span>
-              Real-Time Socket.IO • Built for Desktop & Mobile
-            </div>
-
             <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-zinc-900 dark:text-white leading-[1.1]">
               Late-night conversations,{' '}
               <span className="bg-gradient-to-r from-teal-600 via-teal-500 to-cyan-500 dark:from-teal-300 dark:via-teal-400 dark:to-cyan-300 bg-clip-text text-transparent">
@@ -33,8 +25,8 @@ const HomeScreen: React.FC = () => {
             </h1>
 
             <p className="text-sm sm:text-base md:text-lg text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              NightOwl delivers instant 1-on-1 and group messaging with JWT-authenticated rooms,
-              real-time delivery, and a lightweight interface tuned for both desktop and budget Android devices.
+              NightOwl delivers instant 1-on-1 and group messaging with end-to-end encryption
+              and a lightweight, distraction-free interface.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">

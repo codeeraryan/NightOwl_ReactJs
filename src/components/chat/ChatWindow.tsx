@@ -298,12 +298,12 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
     <section
       className={`${
         selectedChat ? 'flex' : 'hidden'
-      } md:flex flex-1 flex-col rounded-2xl border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-zinc-900/75 backdrop-blur-md overflow-hidden min-h-0`}
+      } md:flex flex-1 flex-col rounded-2xl border border-zinc-200/60 dark:border-white/10 bg-white/40 dark:bg-zinc-900/40 backdrop-blur-md overflow-hidden min-h-0`}
     >
       {selectedChat ? (
         <>
           {/* Header */}
-          <div className="px-3 sm:px-5 py-3 border-b border-zinc-200 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 flex items-center justify-between gap-3 flex-shrink-0">
+          <div className="px-3 sm:px-5 py-3 border-b border-zinc-200/60 dark:border-white/10 bg-white/30 dark:bg-zinc-900/35 flex items-center justify-between gap-3 flex-shrink-0">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <button
                 onClick={() => dispatch(setSelectedChat(null))}
@@ -380,7 +380,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           {/* Messages */}
           <div
             ref={scrollContainerRef}
-            className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-3 sm:p-5 space-y-2.5 bg-zinc-50/70 dark:bg-zinc-950/50"
+            className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-3 sm:p-5 space-y-2.5 bg-transparent"
           >
             {loadingMessages ? (
               <div className="space-y-3 py-2">
@@ -472,7 +472,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
           </div>
 
           {/* Composer */}
-          <div className="p-2.5 sm:p-3.5 border-t border-zinc-200 dark:border-white/10 bg-white/90 dark:bg-zinc-900/90 flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+          <div className="p-2.5 sm:p-3.5 border-t border-zinc-200/60 dark:border-white/10 bg-white/30 dark:bg-zinc-900/35 flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
             <input
               ref={imageInputRef}
               type="file"

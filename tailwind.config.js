@@ -12,6 +12,8 @@ export default {
         display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
       },
       colors: {
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
         obsidian: {
           950: '#09090b',
           900: '#111115',

@@ -117,13 +117,13 @@ export default function RegisterScreen() {
   };
 
   return (
-    <div className="relative min-h-full bg-zinc-950 bg-grid-subtle flex justify-center items-center p-4 sm:p-6">
+    <div className="relative min-h-full flex justify-center items-center p-4 sm:p-6">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 h-72 w-72 rounded-full bg-teal-500/15 blur-[110px]"
       />
 
-      <div className="relative z-10 bg-zinc-900/80 backdrop-blur-xl border border-white/10 p-6 sm:p-8 rounded-2xl shadow-2xl shadow-black/50 w-full max-w-md text-white">
+      <div className="relative z-10 bg-zinc-900/40 backdrop-blur-md border border-white/10 p-6 sm:p-8 rounded-2xl shadow-2xl shadow-black/50 w-full max-w-md text-white">
         <div className="text-center mb-5">
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">
             Create your account

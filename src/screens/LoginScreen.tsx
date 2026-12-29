@@ -43,13 +43,13 @@ export default function LoginScreen() {
   };
 
   return (
-    <div className="relative min-h-full flex items-center justify-center bg-zinc-950 bg-grid-subtle p-4 sm:p-6">
+    <div className="relative min-h-full flex items-center justify-center p-4 sm:p-6">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 h-72 w-72 rounded-full bg-teal-500/15 blur-[110px]"
       />
 
-      <div className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900/80 backdrop-blur-xl p-6 sm:p-8 shadow-2xl shadow-black/50">
+      <div className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-zinc-900/40 backdrop-blur-md p-6 sm:p-8 shadow-2xl shadow-black/50">
         <div className="text-center mb-6">
           <img
             src="/fav.png"

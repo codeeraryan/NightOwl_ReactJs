@@ -49,7 +49,7 @@ const ChatScreen: React.FC = () => {
       : null;
 
   return (
-    <div className="h-full w-full bg-zinc-50 dark:bg-zinc-950 p-2 sm:p-3 md:p-4 flex gap-3 md:gap-4 min-h-0">
+    <div className="h-full w-full p-2 sm:p-3 md:p-4 flex gap-3 md:gap-4 min-h-0">
       <ChatSidebar onOpenNewGroup={() => setGroupModalOpen(true)} />
 
       <ChatWindow

@@ -56,7 +56,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = ({ onOpenNewGroup }) => {
     <aside
       className={`${
         selectedChat ? 'hidden' : 'flex'
-      } md:flex flex-col w-full md:w-[320px] lg:w-[350px] flex-shrink-0 rounded-2xl border border-zinc-200 dark:border-white/10 bg-white/80 dark:bg-zinc-900/75 backdrop-blur-md overflow-hidden min-h-0`}
+      } md:flex flex-col w-full md:w-[320px] lg:w-[350px] flex-shrink-0 rounded-2xl border border-zinc-200/60 dark:border-white/10 bg-white/40 dark:bg-zinc-900/40 backdrop-blur-md overflow-hidden min-h-0`}
     >
       {/* Header */}
       <div className="p-3.5 sm:p-4 border-b border-zinc-200 dark:border-white/10 space-y-3 flex-shrink-0">

@@ -7,6 +7,7 @@ import LoginScreen from './screens/LoginScreen';
 import RegisterScreen from './screens/RegisterScreen';
 import ChatScreen from './screens/ChatScreen';
 import Navbar from './components/Navbar';
+import { Particles } from './components/ui/particles';
 import { useTheme } from './context/ThemeContext';
 import { useAppSelector } from './store/hooks';
 
@@ -31,7 +32,17 @@ const App: React.FC = () => {
   const { theme } = useTheme();
 
   return (
-    <div className="flex flex-col h-[100dvh] w-full overflow-hidden bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-200">
+    <div className="relative isolate flex flex-col h-[100dvh] w-full overflow-hidden text-zinc-900 dark:text-zinc-100 transition-colors duration-200">
+      <Particles
+        className="!fixed inset-0 -z-10 pointer-events-none"
+        accent={0.5}
+        accentColor="#a05cff"
+        color="#19d3c5"
+        count={420}
+        drift={0.4}
+        softness={0.6}
+        wander={1.8}
+      />
       <Toaster
         position="bottom-right"
         theme={theme}
